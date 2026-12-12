@@ -65,3 +65,29 @@ List confirmed mentors and their relevant contact or profile links.
 
 <!-- Add project ideas below this line -->
 
+### OWASP DecodeBox: Custom Security Detection Rule Packs
+
+#### Explanation of Ideas
+
+DecodeBox currently reports security findings through a built-in set of detection rules. This project will add a versioned, declarative rule-pack system that lets analysts create, validate, import, export, and run custom rules locally across decoded layers, with safe matching and evidence linked to the existing analysis tree.
+
+![Preferred for "Medium" GSoC 2027 project](https://img.shields.io/badge/medium%20size%20(~175h)-preferred-green)
+![Difficulty: Medium](https://img.shields.io/badge/difficulty-medium-orange)
+
+#### Expected Results
+
+- A documented, versioned JSON format for rule packs, including rule identifiers, severity, descriptions, references, and matching conditions.
+- A validator and predictable-cost matching engine that rejects malformed or unsafe rules and applies explicit input-size limits.
+- SDK support for supplying custom rule packs to analysis, while preserving the existing built-in rules by default.
+- Workbench support to import, inspect, enable, disable, and export rule packs; custom findings should include evidence and their decoded-layer paths.
+- Regression tests for valid and invalid packs, duplicate identifiers, resource limits, false positives, and matching across nested decoded content.
+
+#### Getting Started
+
+- Repository: https://github.com/OWASP/DecodeBox
+- Built-in finding rules: https://github.com/OWASP/DecodeBox/blob/main/src/engine/analysis/findings.ts
+- Analysis pipeline: https://github.com/OWASP/DecodeBox/blob/main/src/engine/analysis/index.ts
+- Development guide: https://decodebox.owasp.org/docs/guide/development
+- Start with `npm ci`, then run `npm test -- --run`, `npm run lint`, and `npm run typecheck` before submitting changes.
+
+
